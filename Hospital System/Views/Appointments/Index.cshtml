@@ -1,0 +1,136 @@
+﻿@model IEnumerable<Hospital_System.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Booked Appointments";
+}
+
+<div class="appointments-page">
+
+    <div class="container py-5">
+
+        <!-- Page Heading -->
+        <div class="appointments-heading mb-4">
+
+            <div>
+                <span class="section-label">PATIENT MANAGEMENT</span>
+                <h2>Booked <span>Appointments</span></h2>
+                <p>Manage and review all scheduled appointments.</p>
+            </div>
+
+            <a asp-controller="Doctors"
+               asp-action="Index"
+               class="btn new-appointment-btn">
+                + Book New Appointment
+            </a>
+
+            
+
+            </a>
+        </div>
+
+        <!-- Success Message -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show booking-success"
+                 role="alert">
+
+                <strong>Success!</strong>
+                @TempData["SuccessMessage"]
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+        }
+
+        <!-- Appointments Table -->
+        @if (!Model.Any())
+        {
+            <div class="empty-appointments text-center">
+
+                <h4>No Appointments Found</h4>
+
+                <p>There are currently no booked appointments.</p>
+
+                <a asp-controller="Doctors"
+                   asp-action="Index"
+                   class="btn new-appointment-btn">
+                    Book Your First Appointment
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="appointments-table-wrapper">
+
+                <div class="table-responsive">
+
+                    <table class="table appointments-table align-middle mb-0">
+
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Patient Name</th>
+                                <th>Doctor</th>
+                                <th>Specialization</th>
+                                <th>Appointment Date</th>
+                                <th>Appointment Time</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var app in Model)
+                            {
+                                <tr>
+
+                                    <td class="appointment-id">
+                                        #@app.Id
+                                    </td>
+
+                                    <td class="patient-name">
+                                        @app.PatientName
+                                    </td>
+
+                                    <td>
+                                        Dr. @(app.Doctor?.Name ?? "Unknown")
+                                    </td>
+
+                                    <td>
+                                        <span class="appointment-specialty">
+                                            @(app.Doctor?.Specialization ?? "N/A")
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @app.AppointmentDate.ToString("dd/MM/yyyy")
+                                    </td>
+
+                                    <td>
+                                        <span class="appointment-time">
+                                            @app.AppointmentTime.ToString(@"hh\:mm")
+                                        </span>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+
+
+

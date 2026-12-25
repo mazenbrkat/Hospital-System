@@ -1,0 +1,152 @@
+﻿
+/* General */
+html {
+    font-size: 16px;
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f8fafc;
+}
+
+/* Header */
+.hospital-navbar {
+    background-color: #ffffff;
+    padding: 18px 0;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+}
+
+.hospital-brand {
+    font-size: 25px;
+    font-weight: 700;
+    color: #123b5d;
+}
+
+    .hospital-brand:hover {
+        color: #123b5d;
+    }
+
+    .hospital-brand span {
+        color: #0d9baf;
+    }
+
+.hospital-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+    .hospital-brand img {
+        width: 42px;
+        height: 42px;
+        object-fit: contain;
+    }
+
+.hospital-navbar .nav-link {
+    color: #34495e;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+    .hospital-navbar .nav-link:hover {
+        color: #0d9baf;
+    }
+
+.btn-book {
+    background-color: #0d9baf;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+    .btn-book:hover {
+        background-color: #087d8d;
+        color: white;
+    }
+
+/* Main */
+main {
+    min-height: 65vh;
+}
+
+/* Footer */
+.hospital-footer {
+    background-color: #123b5d;
+    color: #dce7ef;
+    padding: 55px 0 15px;
+    margin-top: 50px;
+}
+
+    .hospital-footer h5 {
+        color: #ffffff;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+.footer-brand {
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+    .footer-brand span {
+        color: #25c2d1;
+    }
+
+.hospital-footer p {
+    color: #c2d2df;
+    line-height: 1.8;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+    .footer-links li {
+        margin-bottom: 12px;
+        color: #c2d2df;
+    }
+
+    .footer-links a {
+        color: #c2d2df;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+        .footer-links a:hover {
+            color: #25c2d1;
+            padding-left: 5px;
+        }
+
+.hospital-footer hr {
+    border-color: rgba(255, 255, 255, 0.2);
+    margin-top: 35px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 10px;
+}
+
+    .footer-bottom p {
+        margin-bottom: 0;
+        font-size: 14px;
+    }
+
+/* Responsive */
+@media (max-width: 991px) {
+    .hospital-navbar .navbar-nav {
+        align-items: flex-start !important;
+        padding-top: 15px;
+    }
+
+    .btn-book {
+        display: inline-block;
+        margin-top: 10px;
+    }
+}

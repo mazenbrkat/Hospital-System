@@ -1,0 +1,163 @@
+﻿@using Hospital_System.ViewModels
+@model BookAppointmentVM
+
+@{
+    ViewData["Title"] = "Book Appointment";
+}
+
+<div class="booking-page">
+
+    <div class="container py-5">
+
+        <div class="booking-heading text-center mb-4">
+            <span class="section-label">ONLINE BOOKING</span>
+            <h2>Book Your <span>Appointment</span></h2>
+            <p>Complete the form below to schedule your medical appointment.</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div class="booking-card">
+
+                    <!-- Doctor Information -->
+                    <div class="booking-doctor">
+
+                        <img src="~/images/@Model.DoctorImage"
+                             alt="@Model.DoctorName"
+                             class="booking-doctor-image" />
+
+                        <div>
+                            <span class="doctor-info-label">YOUR SELECTED DOCTOR</span>
+                            <h4>Dr. @Model.DoctorName</h4>
+                            <span class="doctor-specialty">
+                                @Model.Specialization
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="booking-divider"></div>
+
+                    <!-- Booking Form -->
+                    <form asp-action="Book" method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="alert alert-danger"
+                             role="alert">
+                        </div>
+
+                        <input type="hidden" asp-for="DoctorId" />
+
+                        <h5 class="booking-section-title">Patient Information</h5>
+
+                        <div class="mb-4">
+                            <label asp-for="PatientName" class="form-label">
+                                Patient Full Name
+                            </label>
+
+                            <input asp-for="PatientName"
+                                   class="form-control booking-input"
+                                   placeholder="Enter patient's full name" />
+
+                            <span asp-validation-for="PatientName"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <h5 class="booking-section-title">Appointment Details</h5>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="AppointmentDate" class="form-label">
+                                    Appointment Date
+                                </label>
+
+                                <input asp-for="AppointmentDate"
+                                       type="date"
+                                       class="form-control booking-input" />
+
+                                <small class="text-muted">
+                                    Available Sunday to Thursday.
+                                </small>
+
+                                <span asp-validation-for="AppointmentDate"
+                                      class="text-danger d-block">
+                                </span>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="AppointmentTime" class="form-label">
+                                    Appointment Time
+                                </label>
+
+                                <select asp-for="AppointmentTime"
+                                        class="form-select booking-input">
+
+                                    <option value="">-- Select Time --</option>
+
+                                    <option value="09:00:00">09:00 AM</option>
+                                    <option value="09:30:00">09:30 AM</option>
+                                    <option value="10:00:00">10:00 AM</option>
+                                    <option value="10:30:00">10:30 AM</option>
+                                    <option value="11:00:00">11:00 AM</option>
+                                    <option value="11:30:00">11:30 AM</option>
+                                    <option value="12:00:00">12:00 PM</option>
+                                    <option value="12:30:00">12:30 PM</option>
+                                    <option value="13:00:00">01:00 PM</option>
+                                    <option value="13:30:00">01:30 PM</option>
+                                    <option value="14:00:00">02:00 PM</option>
+                                    <option value="14:30:00">02:30 PM</option>
+                                    <option value="15:00:00">03:00 PM</option>
+                                    <option value="15:30:00">03:30 PM</option>
+                                    <option value="16:00:00">04:00 PM</option>
+                                    <option value="16:30:00">04:30 PM</option>
+
+                                </select>
+
+                                <small class="text-muted">
+                                    Available from 09:00 AM to 04:30 PM.
+                                </small>
+
+                                <span asp-validation-for="AppointmentTime"
+                                      class="text-danger d-block">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="booking-actions">
+
+                            <a asp-controller="Doctors"
+                               asp-action="Index"
+                               class="btn cancel-booking-btn">
+                                Cancel
+                            </a>
+
+                            <button type="submit" class="btn confirm-booking-btn">
+                                Confirm Appointment
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+
+

@@ -1,0 +1,172 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Hospital System</title>
+
+    <script type="importmap"></script>
+    <link rel="icon" type="image/png" href="~/images/icon2.png" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Hospital_System.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/doctors.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/booking.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/appointments.css" asp-append-version="true" />
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar navbar-expand-lg hospital-navbar">
+            <div class="container">
+
+               <a class="navbar-brand hospital-brand"
+                     asp-controller="Home" asp-action="Index">
+
+                   <img src="~/images/icon2.png" alt="HospitalCare Logo" />
+
+                     Hospital<span>Care</span>
+
+               </a>
+
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home" asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Doctors" asp-action="Index">
+                                Doctors
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Appointments" asp-action="Index">
+                                Appointments
+                            </a>
+                        </li>
+
+            
+
+                        <li class="nav-item">
+                            <a class="btn btn-book"
+                               asp-controller="Doctors" asp-action="Index">
+                                Book Appointment
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="hospital-footer">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+                   <a class="navbar-brand hospital-brand"
+                     asp-controller="Home" asp-action="Index">
+
+                   <img src="~/images/icon2.png" alt="HospitalCare Logo" />
+
+                     <span>Hospital Care</span>
+
+               </a>
+
+                    <p>
+                        Providing quality healthcare and professional
+                        medical services to keep you healthy and safe.
+                    </p>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h5>Quick Links</h5>
+
+                    <ul class="footer-links">
+                        <li>
+                            <a asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li>
+                            <a asp-controller="Doctors" asp-action="Index">Doctors</a>
+                        </li>
+                        <li>
+                            <a asp-controller="Appointments" asp-action="Index">Appointments</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5>Our Services</h5>
+
+                    <ul class="footer-links">
+                        <li>Medical Consultation</li>
+                        <li>Doctor Appointments</li>
+                        <li>Healthcare Services</li>
+                        <li>Patient Support</li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5>Contact Us</h5>
+
+                    <p>Email: info@hospitalcare.com</p>
+                    <p>Phone: +20 100 000 0000</p>
+                    <p>Available 24/7</p>
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="footer-bottom">
+                <p>
+                    &copy; 2026 HospitalCare. All Rights Reserved.
+                </p>
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
+

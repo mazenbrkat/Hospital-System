@@ -1,0 +1,157 @@
+﻿@using Hospital_System.ViewModels
+@model DoctorListVM
+
+@{
+    ViewData["Title"] = "الأطباء";
+}
+
+<div class="doctors-page">
+
+    <div class="container py-5">
+
+        <!-- Page Heading -->
+        <div class="doctors-heading text-center mb-5">
+            <span class="section-label">OUR MEDICAL TEAM</span>
+            <h2>Meet Our <span>Doctors</span></h2>
+            <p>Find the right specialist and book your appointment easily.</p>
+        </div>
+
+        <!-- Search and Filter -->
+        <form method="get" class="doctor-filter mb-5">
+
+            <div class="row g-3 align-items-center">
+
+                <div class="col-lg-5">
+                    <input type="text"
+                           name="searchName"
+                           value="@Model.SearchName"
+                           class="form-control"
+                           placeholder="Search doctor by name..." />
+                </div>
+
+                <div class="col-lg-5">
+                    <select name="specialization" class="form-select">
+                        <option value="">All Specializations</option>
+
+                        @foreach (var spec in Model.AvailableSpecializations)
+                        {
+                            <option value="@spec"
+                                    selected="@(Model.Specialization == spec ? "selected" : null)">
+                                @spec
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-lg-2">
+                    <button type="submit" class="btn filter-btn w-100">
+                        Search
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+        <!-- Doctors Cards -->
+        @if (Model.Doctors.Any())
+        {
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+                @foreach (var doctor in Model.Doctors)
+                {
+                    <div class="col">
+
+                        <div class="doctor-card h-100">
+
+                            <div class="doctor-image-wrapper">
+                                <img src="~/images/@doctor.Image"
+                                     alt="@doctor.Name"
+                                     class="doctor-image" />
+                            </div>
+
+                            <div class="doctor-card-body text-center">
+
+                                <span class="doctor-specialty">
+                                    @doctor.Specialization
+                                </span>
+
+                                <h4 class="doctor-name">
+                                    Dr. @doctor.Name
+                                </h4>
+
+                                <p class="doctor-description">
+                                    Professional medical care
+                                    focused on your health and comfort.
+                                </p>
+
+                                <a asp-controller="Appointments"
+                                   asp-action="Book"
+                                   asp-route-doctorId="@doctor.Id"
+                                   class="btn doctor-book-btn">
+                                    Book Appointment
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="no-doctors text-center">
+                <h4>No Doctors Found</h4>
+                <p>Try changing your search or specialization.</p>
+            </div>
+        }
+
+        <!-- Pagination -->
+        @if (Model.TotalPages > 1)
+        {
+            <nav class="mt-5">
+                <ul class="pagination justify-content-center doctor-pagination">
+
+                    <li class="page-item @(!Model.HasPreviousPage ? "disabled" : "")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-page="@(Model.CurrentPage - 1)"
+                           asp-route-searchName="@Model.SearchName"
+                           asp-route-specialization="@Model.Specialization">
+                            Previous
+                        </a>
+                    </li>
+
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                            <a class="page-link"
+                               asp-action="Index"
+                               asp-route-page="@i"
+                               asp-route-searchName="@Model.SearchName"
+                               asp-route-specialization="@Model.Specialization">
+                                @i
+                            </a>
+                        </li>
+                    }
+
+                    <li class="page-item @(!Model.HasNextPage ? "disabled" : "")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-page="@(Model.CurrentPage + 1)"
+                           asp-route-searchName="@Model.SearchName"
+                           asp-route-specialization="@Model.Specialization">
+                            Next
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+        }
+
+    </div>
+</div>
+
